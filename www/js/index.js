@@ -143,6 +143,25 @@ var app = {
             console.log('Simulate Boarding button clicked'); // <-- Add this
             this.simulateBoarding();
         });
+        document.getElementById('rate-app').addEventListener('click', () => {
+            console.log('Rate the App button clicked'); // <-- Add this
+            this.rateApp();
+        });
+    },
+
+    rateApp: function() {
+        if (typeof AppRate !== 'undefined') {
+            AppRate.preferences.storeAppURL = {
+                ios: '<my_app_id>',
+                android: 'market://details?id=com.aerospaceairliner.www',
+                blackberry: 'appworld://content/[App Id]/',
+                windows8: 'ms-windows-store:Review?name=<the Package Family Name of the application>'
+            };
+
+            AppRate.promptForRating(true);
+        } else {
+            console.warn('AppRate plugin not found.');
+        }
     },
 
     simulateGateChange: function() {
